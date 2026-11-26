@@ -64,28 +64,33 @@ device they use the email sign-in on `/login`.
 
 ## Going live
 
-Done on 26 Nov 2026: Supabase org on Pro (no auto-pause), `media` bucket allows
-500 MB per file (video and images only), `/auth/confirm` route, `invite` command.
+Live at **https://editor-app-3rn8.vercel.app** (Vercel project `editor-app-3rn8`,
+Hobby plan, deploys from `main`). Done on 26 Nov 2026:
 
-1. **Raise the project-wide upload limit:** Supabase → ed-editor → Storage →
-   Settings → Upload file size limit → 500 MB. The bucket is already set to 500 MB
-   but the project-wide setting (50 MB by default) still wins until this is raised.
-2. **Deploy:** vercel.com/new → import `thomaswalker067-commits/editor-app` →
-   add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-   (same values as `.env.local`) → Deploy.
-3. **Tell Supabase the live address:** Authentication → URL Configuration →
-   Site URL = the Vercel URL; add `https://<live-url>/**` to Redirect URLs
-   (keep `http://localhost:3000/**` for local work).
-4. **Email that reaches clients:** create a Resend account, verify a sending
-   domain (DNS records on the domain you send from), make an API key, then
-   Supabase → Authentication → Emails → SMTP Settings: host `smtp.resend.com`,
-   port 465, user `resend`, password = the API key, sender e.g.
-   `Ed <hello@your-domain>`.
-5. **Make emailed links work across devices:** Authentication → Emails →
-   Magic Link template, set the link to
-   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/app`.
-   Optional: raise the email link expiry (Authentication → Providers → Email) so
-   WhatsApp invite links last longer than an hour.
+- Supabase org on Pro (no auto-pause); project-wide upload limit and `media`
+  bucket both 500 MB (bucket allows video and images only).
+- Vercel env vars `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+  saved as **Config**, not Secret (a Secret build failed with "URL and API key
+  are required"; both values are public anyway).
+- Supabase Auth → URL Configuration: Site URL = the live URL; Redirect URLs =
+  `https://editor-app-3rn8.vercel.app/**` and `http://localhost:3000/**`.
+- Magic Link and Confirm signup templates link to
+  `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/app`.
+- `PORTAL_URL` set in the kit's `.env`, so `invite` needs no `--site`.
+- Tested live: invite link → `/app`, R-1003 and its video load, `/admin`
+  bounces a client, sign-out works.
+
+Still to do before clients rely on email sign-in:
+
+1. **Email that reaches clients:** Supabase's built-in email only reaches your
+   own org. Create a Resend account, verify a sending domain (DNS records on the
+   domain you send from), make an API key, then Supabase → Authentication →
+   Emails → SMTP Settings: host `smtp.resend.com`, port 465, user `resend`,
+   password = the API key, sender e.g. `Ed <hello@your-domain>`. Until then use
+   `npm run portal -- invite`.
+2. **Vercel Pro** once paying clients use it (Hobby is non-commercial only).
+3. Optional: a custom domain, and a longer email link expiry
+   (Authentication → Providers → Email) so WhatsApp invite links last over an hour.
 
 ## Still to do
 
