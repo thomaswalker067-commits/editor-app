@@ -116,7 +116,7 @@ function Hero() {
               <span className="rounded-full bg-bad-soft px-2 py-0.5 text-bad">1 drop</span>
             </div>
           </div>
-          <div className="absolute -right-4 bottom-5 hidden w-60 rounded-xl border border-line-strong bg-surface/95 p-3 shadow-2xl backdrop-blur sm:block lg:-right-20">
+          <div className="absolute -right-4 bottom-5 hidden w-60 rounded-xl border border-line-strong bg-surface/95 p-3 shadow-2xl backdrop-blur sm:block lg:-right-6">
             <p className="flex items-center gap-2 text-sm font-medium">
               <ShieldCheck className="size-4 text-ok" /> Rule checks passed
             </p>

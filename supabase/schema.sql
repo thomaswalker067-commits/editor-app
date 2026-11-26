@@ -278,7 +278,8 @@ grant execute on function public.is_studio, public.is_member, public.can_see_req
 revoke execute on function public.handle_new_user() from authenticated, anon, public;
 
 -- Media: private bucket, one folder per brand id. Clients read their brand's files; studio writes.
-insert into storage.buckets (id, name, public) values ('media', 'media', false);
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('media', 'media', false,
+  524288000, array['video/mp4','video/quicktime','image/jpeg','image/png','image/webp']);  -- 500 MB; needs Pro and the project-wide limit raised
 
 create policy "media read" on storage.objects for select to authenticated
   using (bucket_id = 'media' and ((select public.is_studio()) or public.is_member(((storage.foldername(name))[1])::uuid)));
