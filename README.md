@@ -80,16 +80,24 @@ Hobby plan, deploys from `main`). Done on 26 Nov 2026:
 - Tested live: invite link → `/app`, R-1003 and its video load, `/admin`
   bounces a client, sign-out works.
 
-Still to do before clients rely on email sign-in:
+Email (done 30 Nov 2026): sign-in emails go out through Resend as
+`Ed <hello@portal.tomwalkerind.com>`, so they reach any client address.
 
-1. **Email that reaches clients:** Supabase's built-in email only reaches your
-   own org. Create a Resend account, verify a sending domain (DNS records on the
-   domain you send from), make an API key, then Supabase → Authentication →
-   Emails → SMTP Settings: host `smtp.resend.com`, port 465, user `resend`,
-   password = the API key, sender e.g. `Ed <hello@your-domain>`. Until then use
-   `npm run portal -- invite`.
-2. **Vercel Pro** once paying clients use it (Hobby is non-commercial only).
-3. Optional: a custom domain, and a longer email link expiry
+- Resend domain `portal.tomwalkerind.com` (Ireland, eu-west-1), verified, in
+  the same Resend account as thepubexchange.com.
+- DNS at IONOS (tomwalkerind.com): TXT `resend._domainkey.portal` (DKIM),
+  MX `send.portal` → `feedback-smtp.eu-west-1.amazonses.com` (10), TXT
+  `send.portal` = `v=spf1 include:amazonses.com ~all`. Everything sits under
+  `portal.`, so the root domain's IONOS mail is untouched.
+- Supabase → Authentication → Emails → SMTP Settings: host `smtp.resend.com`,
+  port 465, user `resend`, password = a Resend sending-only API key.
+  Supabase caps auth email at 30/hour (Rate Limits page).
+- Tested: `/login` → email delivered to Gmail inbox.
+
+Still to do:
+
+1. **Vercel Pro** once paying clients use it (Hobby is non-commercial only).
+2. Optional: a custom domain, and a longer email link expiry
    (Authentication → Providers → Email) so WhatsApp invite links last over an hour.
 
 ## Still to do
